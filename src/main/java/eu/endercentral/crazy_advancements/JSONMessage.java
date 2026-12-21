@@ -1,0 +1,51 @@
+package eu.endercentral.crazy_advancements;
+
+import net.md_5.bungee.api.chat.BaseComponent;
+import net.md_5.bungee.chat.ComponentSerializer;
+import net.minecraft.network.chat.Component;
+
+import static ru.themixray.mainplugin.util.SomeUtil.componentFromJson;
+
+/**
+ * Represents a Message in JSON Format
+ * 
+ * @author Axel
+ *
+ */
+public class JSONMessage {
+	
+	private final BaseComponent json;
+	
+	/**
+	 * Constructor for creating a JSON Message
+	 * 
+	 * @param json A JSON representation of an ingame Message <a href="https://www.spigotmc.org/wiki/the-chat-component-api/">Read More</a>
+	 */
+	public JSONMessage(BaseComponent json) {
+		this.json = json;
+	}
+	
+	/**
+	 * Gets the Message as a BaseComponent
+	 * 
+	 * @return the BaseComponent of an ingame Message
+	 */
+	public BaseComponent getJson() {
+		return json;
+	}
+	
+	/**
+	 * Gets an NMS representation of an ingame Message
+	 * 
+	 * @return An {@link Component} representation of an ingame Message
+	 */
+	public Component getBaseComponent() {
+		return componentFromJson(ComponentSerializer.toString(json));
+	}
+	
+	@Override
+	public String toString() {
+		return json.toPlainText();
+	}
+	
+}

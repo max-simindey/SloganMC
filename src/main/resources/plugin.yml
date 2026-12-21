@@ -1,0 +1,570 @@
+name: MainPlugin
+version: "1.0"
+main: ru.themixray.mainplugin.MainPlugin
+api-version: 1.20
+prefix: MainPlugin
+authors: [ TheMixRay ]
+description: slogan plugin
+website: http://sloganmc.ru/
+depend: [ ProtocolLib, NoteBlockAPI, SkinsRestorer, WorldEdit ]
+
+commands:
+  rtp:
+    description: Телепортироваться в рандомное место
+    usage: /<command>
+    aliases: [randomtp, randomteleport, ртп]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.world_survival
+  spawn:
+    description: Телепортация на спавн
+    usage: /<command>
+    aliases: [спавн]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.cmd_spawn
+  reports:
+    description: Список жалоб
+    usage: /<command>
+    aliases: [репорты, жалобы]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.cmd_reports
+  report:
+    description: Отправить жалобу на игрока
+    usage: /<command> <никнейм>
+    aliases: [репорт, жалоба]
+  place:
+    description: Менеджер точек
+    usage: |
+      /<command> all
+      /<command> set <название> [home]
+      /<command> del <название>
+      /<command> tp <название>
+      /<command>
+    aliases: [место, точка, warp, варпы, варп, warps]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.world_survival
+  sethome:
+    description: Установить точку дома
+    usage: /<command> [номер]
+    aliases: [сетхом]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.world_survival
+  delhome:
+    description: Удалить точку дома
+    usage: /<command> <номер>
+    aliases: [делхом]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.world_survival
+  home:
+    description: Телепортироваться домой
+    usage: /<command> [номер]
+    aliases: [хом]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.world_survival
+  changepassword:
+    description: Изменить пароль
+    usage: /<command> <пароль>
+    aliases: [изменитьпароль]
+  color:
+    description: Написать цветное сообщение/получить все возможные цвета
+    usage: |
+      /<command> <цвет> <сообщение>
+      /<command> all
+    aliases: [цвет]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.cmd_color
+  region:
+    description: Менеджер регионов
+    usage: |
+      /<command> claim <имя_региона>
+      /<command> select
+      /<command> pos1
+      /<command> pos2
+      /<command> info [имя_региона]
+      /<command> delete <имя_региона>
+      /<command> rules <имя_региона>
+      /<command> rules <имя_региона> <право> <allow/deny>
+      /<command> owners <имя_региона>
+      /<command> owners <имя_региона> <add/del> <игрок>
+    aliases: [rg, регион, приват]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.cmd_region
+  reload:
+    description: Перезапустить сервер
+    usage: /<command>
+    aliases: [ rs ]
+  ping:
+    description: Получить пинг игрока
+    usage: /<command> [никнейи]
+    aliases: [пинг]
+  hp:
+    description: Получить хп игрока
+    usage: /<command> [никнейм]
+    aliases: [хп]
+  heal:
+    description: Похилить игрока
+    usage: /<command> [никнейм]
+    aliases: [хил]
+  flytext:
+    description: Летающий текст
+    usage: |
+      /<command> create <текст>
+      /<command> remove
+    aliases: [летекст]
+  inventory:
+    description: Просмотреть инвентарь
+    usage: /<command> <никнейм>
+    aliases: [инвентарь]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.cmd_inventory
+  ezhik:
+    description: Теперь ты ёжик
+    usage: /<command> [никнейм] [стрелы]
+    aliases: [ёжик,ежик]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.cmd_ezhik
+  invisible:
+    description: Невидимость
+    usage: /<command> [никнейм]
+    aliases: [ invisibility, invis, невидимость, невид, невидим ]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.cmd_invisible
+  head:
+    description: Надеть блок на голову
+    usage: /<command>
+    aliases: [ helmet, голова, шлем ]
+  enderchest:
+    description: Открыть свой/чужой эндер сундук
+    usage: /<command> [никнейм]
+    aliases: [ эндер, ender, эндерсундук ]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.cmd_enderchest
+  fly:
+    description: Разрешить летать (игроку)
+    usage: /<command> [никнейм]
+    aliases: [ летать, полет, flight ]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.cmd_fly
+  damage:
+    description: Ударить игрока
+    usage: /<command> [никнейм] [хп]
+    aliases: [ удар, сила, punch ]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.cmd_damage
+  virus:
+    description: Ударить игрока
+    usage: /<command> chance
+    aliases: [ вирус, бебрус, bebrus ]
+  lighting:
+    description: Ударить молнией в игрока
+    usage: /<command> [никнейм]
+    aliases: [ молния, strike]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.cmd_lighting
+  adminstick:
+    description: Получить палку-убивалку
+    usage: /<command>
+    aliases: [ палка-убивалка, убивалка, палочкаадмина ]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.cmd_adminstick
+  sit:
+    description: Сесть на землю
+    usage: /<command>
+    aliases: [сесть]
+  pay:
+    description: Заплатить игроку
+    usage: /<command> <никнейм> <число>
+    aliases: [ заплатить ]
+  tax:
+    description: Положить деньги в банк (безвозвратно)
+    usage: /<command> <число>
+    aliases: [ налог ]
+  withdraw:
+    description: Снять монеты со счета
+    usage: /<command> <число>
+    aliases: [ снять, take ]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.cmd_withdraw
+  replenish:
+    description: Пополнить счет золотом из руки
+    usage: /<command>
+    aliases: [ пополнить, положить, topup ]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.cmd_replenish
+  alert:
+    description: Разместить объявление
+    usage: /<command> <текст>
+    aliases: [ объявить ]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.cmd_alert
+  privilege:
+    description: Выдать/узнать привилегию игроку
+    usage: /<command> <никнейм> [привилегия]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.set_privilege
+  gamemode:
+    description: Изменить режим игры
+    usage: /<command> 0/1/2/3/survival/creative/adventure/spectator [никнейм]
+    aliases: [ gm, гм ]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.cmd_gamemode
+  morph:
+    description: Превратиться в моба
+    usage: /<command> [моб]
+    aliases: [ mob, моб ]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.cmd_morph
+  hat:
+    description: Убрать шляпу
+    usage: /<command> reset
+  bottle:
+    description: Изменение бутылок
+    usage: |
+      /<command> add <red/green/blue/can>
+      /<command> remove
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: minecraft.command.op
+  splash:
+    description: Изменение сплеша
+    usage: |
+      /<command> set <сплеш>
+      /<command> roll
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: minecraft.command.op
+  plot:
+    description: Телепортация по плотам
+    usage: |
+      /<command> tp <никнейм>
+      /<command> home
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.cmd_plot
+  duel:
+    description: Вызов на дуэль
+    usage: |
+      /<command> call <никнейм>
+      /<command> yes/no <никнейм>
+  m:
+    description: Все команды мира
+    usage: |
+      /<command> tp <кого/@a> <к кому>
+      /<command> tp <никнейм>
+      /<command> tp <x> <y> <z>
+      /<command> gm <0/1/2/3> [никнейм/@a]
+      /<command> ban [никнейм]
+      /<command> kick <никнейм> [минуты]
+      /<command> kill <никнейм>
+      /<command> spawnpoint
+      /<command> sword
+    aliases: [ микс ]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.cmd_m
+  flyspeed:
+    description: Установить скорость полета
+    usage: /<command> <скорость>
+    aliases: [ скоростьполета ]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.cmd_flyspeed
+  advs:
+    description: Выдать/убрать ачивку у игрока
+    usage: |
+      /<command> grant <никнейм> <ачивка>
+      /<command> revoke <никнейм> <ачивка>
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: minecraft.command.op
+  balance:
+    description: Узнать баланс себя или другого игрока
+    usage: /<command> [никнейм]
+  builders:
+    description: Менеджер билдерок
+    usage: |
+      /<command> add <никнейм>
+      /<command> remove <никнейм>
+      /<command>
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: minecraft.command.op
+  stats:
+    description: Статистика сервера
+    usage: /<command> [дата]
+    aliases: [ статы ]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.cmd_stats
+  menu:
+    description: Открыть главную менюшку
+    usage: /<command>
+    aliases: [ меню ]
+  friend:
+    description: Ваши френды, лпшки и няшные телефоны
+    usage: |
+      /<command>
+      /<command> send <никнейм>
+      /<command> remove <никнейм>
+      /<command> tp <никнейм>
+    aliases: [ френд, друг ]
+  back:
+    description: Узнать корды прошлой смерти
+    usage: /<command>
+    aliases: [ назад ]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.cmd_back
+  mute:
+    description: Замутить или размутить человека
+    usage: /<command> <никнейм>
+    aliases: [ мут ]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.cmd_mute
+  bgm:
+    description: Изменить геймод для билдеров
+    usage: /<command> 0/1/2/3/survival/creative/adventure/spectator [никнейм]
+    aliases: [ b ]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.cmd_bgm
+  site:
+    description: Получить ссылку на сайт
+    usage: /<command>
+    aliases: [ сайт ]
+  vote:
+    description: Получить ссылку на страницу Проголосовать
+    usage: /<command>
+    aliases: [ проголосовать ]
+  discord:
+    description: Получить ссылку на дискорд сервер
+    usage: /<command>
+    aliases: [ дискорд ]
+  telegram:
+    description: Получить ссылку на телеграм канал
+    usage: /<command>
+    aliases: [ телеграм, tg, тг ]
+  rules:
+    description: Получить ссылку на правила сервера
+    usage: /<command>
+    aliases: [ правила ]
+  donate:
+    description: Открыть меню с экономикой и донатами
+    usage: /<command>
+    aliases: [ донат, экономика ]
+  trade:
+    description: Безопасный обмен
+    usage: /<command> <никнейм>
+    aliases: [ трейд, обмен ]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.cmd_trade
+  call:
+    description: Безопасная телепортация
+    usage: /<command> <никнейм>
+    aliases: [ tpa, тп ]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.world_survival
+  passenger:
+    description: Посадить моба на моба
+    usage: /<command> <uuid/никнейм> <uuid/никнейм>
+    aliases: [ пассажир ]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.cmd_passenger
+  npc:
+    description: Менеджер НПС
+    usage: |
+      \"\\_\" = \" \"     \"\\S\" = \"§\"
+      <указатель> = <никнейм>/<uuid>/<номер>
+      /<command> spawn <никнейм> [скин]
+      /<command> remove <указатель>
+      /<command> look <указатель>
+      /<command> skin <указатель> <новый скин>
+      /<command> name <указатель> <новый никнейм>
+      /<command> info <указатель>
+      /<command> event <указатель> <эвент>/null
+    aliases: [ нпс ]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.cmd_npc
+  quests:
+    description: Меню с квестами
+    usage: /<command>
+    aliases: [ квесты ]
+  shrug:
+    description: Добавляет к вашему сообщению ¯\_(ツ)_/¯
+    usage: /<command> [сообщение]
+  tableflip:
+    description: Добавляет к вашему сообщению (╯°□°)╯︵ ┻━┻
+    usage: /<command> [сообщение]
+  unflip:
+    description: Добавляет к вашему сообщению ┬─┬ノ( º _ ºノ)
+    usage: /<command> [сообщение]
+  worldtp:
+    description: Телепорт в другой мир
+    usage: /<command> <мир>
+    aliases: [ миртп ]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.cmd_world_teleport
+  promo:
+    description: Менеджер промокодов
+    usage: /<command> <create/remove/info> <промокод>
+    aliases: [ промо ]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.cmd_promo
+  hub:
+    description: Телерорт в хаб
+    usage: /<command>
+    aliases: [ хаб, lobby, лобби ]
+  vanish:
+    description: Абсолютная невидимость игрока
+    usage: /<command> [никнейм]
+    aliases: [ v ]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.cmd_vanish
+  test:
+    description: Тестовая команда
+    usage: /<command>
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: minecraft.command.op
+  rp:
+    description: Проверка/отправка ресурспака
+    usage: /<command> has/send <никнейм>
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.cmd_rp
+  bump:
+    description: Бампнуть кого-то
+    usage: /<command> [никнейм]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.cmd_bump
+  lay:
+    description: Лечь
+    usage: /<command>
+    aliases: [ лечь ]
+  gloc:
+    description: Узнать координаты игрока
+    usage: /<command>
+    aliases: [ getloc,loc,gpos,getpos ]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.cmd_gloc
+  gnida:
+    description: Забанить гниду на 24 часа
+    usage: /<command> <никнейм> <причина>
+    aliases: [ гнида ]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.cmd_gnida
+  dice:
+    description: Подбросить кубик
+    usage: /<command>
+    aliases: [ кости, кубик ]
+  me:
+    description: TheMixRay рассказал про команду
+    usage: /<command> <действие>
+    aliases: [ act, я ]
+  allemojis:
+    description: Увидеть все смайлики сервера
+    usage: /<command>
+    aliases: [ emoji, эмодзи, смайлики, e, е ]
+  msg:
+    description: Отправить сообщение в лс
+    usage: /<command> <никнейм> <сообщение>
+    aliases: [ tell,лс ]
+  rcl:
+    description: Телепорт на сервер линукс
+    usage: /<command>
+  reply:
+    description: Ответить на последнее сообщение в лс
+    usage: /<command> <сообщение>
+    aliases: [ r,к ]
+  ignore:
+    description: Добавить или убрать человека из чс
+    usage: /<command> [никнейм]
+    aliases: [ игнор,чс ]
+  howto:
+    description: Ответы на все вопросы вселенной
+    usage: /<command> <текст>
+    aliases: [ как ]
+  help:
+    description: Все команды сервера
+    usage: /<command> <страница/команда>
+    aliases: [ хелп ]
+  playagain:
+    description: Начать игру заново
+    usage: /<command>
+    aliases: [ игратьзаново ]
+  playerinfo:
+    description: Найти информацию об игроке или ip
+    usage: /<command> [игрок/ip]
+    permission-message: §7[§4§l✖§7]§c У вас нету прав на использование этой команды!
+    permission: mainplugin.cmd_playerinfo
+
+permissions:
+  mainplugin.world_survival:
+    description: Allow to use survival cmds
+    default: false
+  mainplugin.cmd_alert:
+    description: Allow to use /alert
+    default: false
+  mainplugin.cmd_enderchest:
+    description: Allow to use /enderchest
+    default: false
+  mainplugin.cmd_color:
+    description: Allow to use /color
+    default: false
+  mainplugin.cmd_inventory:
+    description: Allow to use /inventory
+    default: false
+  mainplugin.cmd_ezhik:
+    description: Allow to use /ezhik
+    default: false
+  mainplugin.cmd_invisible:
+    description: Allow to use /invisible
+    default: false
+  mainplugin.cmd_fly:
+    description: Allow to use /fly
+    default: false
+  mainplugin.cmd_damage:
+    description: Allow to use /damage
+    default: false
+  mainplugin.cmd_restart:
+    description: Allow to use /rs
+    default: false
+  mainplugin.open_alien_enderchest:
+    description: Allow to open alien enderchest via /enderchest
+    default: false
+  mainplugin.cmd_gamemode:
+    description: Allow to open alien enderchest via /enderchest
+    default: false
+  mainplugin.use_adminstick:
+    description: Allow to kill entities via /adminstick
+    default: false
+  mainplugin.cmd_passenger:
+    description: Allow to use /passenger
+    default: false
+  mainplugin.cmd_vanilla_op:
+    description: Allow to user vanlla op commands
+    default: false
+    children:
+      - mainplugin.cmd_gamemode
+      - minecraft.command.*
+  mainplugin.vanilla_moder_cmds:
+    description: Allow to use vanlla moder commands
+    default: false
+    children:
+      - mainplugin.cmd_gamemode
+      - minecraft.command.fill
+      - minecraft.command.kick
+      - minecraft.command.ban
+      - minecraft.command.pardon
+      - minecraft.command.tp
+      - minecraft.command.setblock
+  mainplugin.break_zones:
+    description: Allow to break zones
+    default: false
+  mainplugin.cmd_npc:
+    description: Allow to use /npc
+    default: false
+  mainplugin.cmd_world_teleport:
+    description: Allow to use /worldtp
+    default: false
+  mainplugin.cmd_hub:
+    description: Allow to use /hub
+    default: false
+  mainplugin.world_subhub:
+    description: Allow commands to user in subhub
+    default: false
+    children:
+      - mainplugin.cmd_hub
+  mainplugin.cmd_setnick:
+    description: Allow to use /setnick
+    default: false
+  mainplugin.holograms:
+    description: Allow to manage with holograms
+    default: false

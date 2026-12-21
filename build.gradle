@@ -1,0 +1,77 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+    id("io.github.patrick.remapper") version "1.4.2"
+    id 'com.github.johnrengelman.shadow' version '7.1.2'
+}
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+
+    maven { url = 'https://oss.sonatype.org/content/repositories/snapshots/' }
+    maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+    maven { url = 'https://hub.spigotmc.org/nexus/content/repositories/snapshots/' }
+
+    maven { url = 'https://repo.dmulloy2.net/repository/public/' }
+    maven { url = 'https://jitpack.io' }
+    maven { url = 'https://maven.kosmx.dev/' }
+    maven { url = 'https://maven.enginehub.org/repo/' }
+    maven { url = 'https://repo.codemc.org/repository/maven-releases/' }
+    maven { url = 'https://repo.ranull.com/maven/external/' }
+    maven { url = 'https://nexus.frengor.com/repository/public/' }
+    maven { url = 'https://repo.maven.apache.org/maven2/' }
+}
+
+dependencies {
+    implementation 'org.json:json:20250517'
+    implementation 'com.googlecode.json-simple:json-simple:1.1.1'
+    implementation 'net.dv8tion:JDA:5.6.1'
+    implementation 'org.xerial:sqlite-jdbc:3.39.3.0'
+    implementation 'io.github.centrifugal:centrifuge-java:0.2.5'
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.13.4'
+    implementation 'com.github.twitch4j:twitch4j:1.12.0'
+    implementation 'de.tr7zw:item-nbt-api-plugin:2.15.1'
+    implementation 'net.kyori:adventure-text-minimessage:4.24.0'
+
+    compileOnly 'com.comphenix.protocol:ProtocolLib:5.3.0'
+    compileOnly 'com.github.koca2000:NoteBlockAPI:1.6.3'
+    compileOnly 'com.sk89q.worldedit:worldedit-bukkit:7.2.9'
+    compileOnly 'net.skinsrestorer:skinsrestorer-api:15.0.3'
+
+    compileOnly 'org.spigotmc:spigot:1.21.8-R0.1-SNAPSHOT:remapped-mojang'
+    compileOnly 'io.papermc.paper:paper-api:1.21.8-R0.1-SNAPSHOT'
+}
+
+group = 'ru.themixray'
+version = '1.0'
+description = 'MainPlugin'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(21))
+    }
+}
+
+tasks.remap {
+    version.set("1.21.8")
+}
+
+shadowJar {
+    archiveFileName = "mainplugin-${version}.jar"
+}
+
+tasks.build {
+    dependsOn(tasks.remap)
+    finalizedBy(tasks.shadowJar)
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+tasks.withType(Javadoc) {
+    options.encoding = 'UTF-8'
+}
